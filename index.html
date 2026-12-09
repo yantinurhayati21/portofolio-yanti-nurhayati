@@ -3,7 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portofolio - Yanti Nurhayati</title>
+    <meta
+      name="description"
+      content="Portfolio of Yanti Nurhayati - Fullstack Developer at WIT.Indonesia (ASP.NET, Golang, TypeScript) with QA experience."
+    />
+    <meta name="theme-color" content="#0b1220" />
+    <title>Yanti Nurhayati | Fullstack Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
 
     <script
@@ -13,76 +25,101 @@
   </head>
 
   <body>
-    <div id="header">
+    <!---------- navbar ---------->
+    <header id="navbar">
       <div class="container">
         <nav>
-          <img src="Images/logo-me.png" class="logo" />
+          <a href="#header" class="logo">Yanti<span>.</span></a>
           <ul id="sidemenu">
-            <li><a href="#header">Home</a></li>
+            <li><a href="#header" class="active">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
-            <i class="fas fa-times" onclick="closemenu()"></i>
           </ul>
-          <i class="fas fa-bars" onclick="openmenu()"></i>
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+          </button>
         </nav>
+      </div>
+    </header>
 
+    <!---------- hero ---------->
+    <section id="header">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <div class="container hero-grid">
         <div class="header-text">
+          <div class="badge"><span class="dot"></span> Fullstack Developer @ WIT.Indonesia</div>
           <h1>
-            Hi, Iam <span> Yanti Nurhayati </span><br />
-            <div class="typing-container">
-              <p id="typing-text"></p>
-            </div>
-            Where logic meets quality.
+            Hi, I'm <span class="grad-text">Yanti Nurhayati</span>
           </h1>
+          <div class="typing-container">
+            <span id="typing-text"></span><span class="cursor"></span>
+          </div>
+          <p class="tagline">Where logic meets quality. I build reliable web applications with ASP.NET, Golang and TypeScript, and make sure they work as they should.</p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">View Projects <i class="fas fa-arrow-right"></i></a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>2+</strong><span>Years programming</span></div>
+            <div class="stat"><strong>1</strong><span>Year as QA</span></div>
+            <div class="stat"><strong>11</strong><span>Projects built</span></div>
+            <div class="stat"><strong>3.84</strong><span>D3 GPA</span></div>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <img src="Images/profile.jpg" alt="Portrait of Yanti Nurhayati" />
+          <div class="float-chip c1"><i class="fas fa-code"></i> ASP.NET · Go · TS</div>
+          <div class="float-chip c2"><i class="fas fa-bug"></i> QA Experience</div>
         </div>
       </div>
-    </div>
-    <!----------about----------->
+    </section>
 
-    <div id="about">
+    <!---------- about ---------->
+    <section id="about">
       <div class="container">
         <div class="row">
-          <div class="about-col-1">
-            <img src="Images/about-3.jpeg" alt="" />
+          <div class="about-col-1 reveal">
+            <img src="Images/about-3.jpeg" alt="Working on a laptop" />
           </div>
-          <div class="about-col-2">
-            <h1 class="sub-title">About Me</h1>
+          <div class="about-col-2 reveal">
+            <span class="eyebrow">Who am I</span>
+            <h2 class="sub-title">About Me</h2>
             <p>
-              I am a fresh graduate from Universitas Nasional Pasim with a D3
-              degree in Informatics Management and two years of experience in
-              programming, particularly using C# and .NET. I also have one year
-              of work experience as a Quality Assurance (QA), with
-              responsibilities including creating test plans, writing and
-              executing test cases, performing manual and regression testing,
-              and having a basic understanding of automation testing. I am
-              comfortable working both independently and in a team, with strong
-              communication and problem-solving skills. I am highly motivated to
-              continue learning and developing my skills in both software
-              development and quality assurance.
+              I am a Fullstack Developer at WIT.Indonesia since February 2026,
+              building applications with ASP.NET, Golang, and TypeScript. I
+              hold a D3 degree in Informatics Management from Universitas
+              Nasional Pasim. With a background of one year as a Quality
+              Assurance (QA) engineer, I still help with QA when needed:
+              creating test plans, writing and executing test cases, and
+              performing manual and regression testing, with a basic
+              understanding of automation testing. I am comfortable working both
+              independently and in a team, with strong communication and
+              problem-solving skills. I am also pursuing a Bachelor's degree in
+              Information Systems at Universitas Terbuka (UT) Bandung, starting
+              in March 2027, and I am highly motivated to keep learning and
+              growing in software development and quality assurance.
             </p>
-            <div class="tab-titles">
-              <p class="tab-links active-link" onclick="opentab('skills')">
-                Skills
-              </p>
-              <p class="tab-links" onclick="opentab('work-exp')">
-                Work Experience
-              </p>
-              <p class="tab-links" onclick="opentab('experience')">
-                Organizational Experience
-              </p>
-              <p class="tab-links" onclick="opentab('education')">Education</p>
+
+            <div class="tab-titles" role="tablist">
+              <button class="tab-links active-link" data-tab="skills">Skills</button>
+              <button class="tab-links" data-tab="work-exp">Work Experience</button>
+              <button class="tab-links" data-tab="experience">Organizational</button>
+              <button class="tab-links" data-tab="education">Education</button>
             </div>
+
             <div class="tab-contents active-tab" id="skills">
               <ul>
                 <li>
-                  <span>Programming & Frameworks</span><br />
-                  C, C++, C#, HTML, CSS, JavaScript, Java, Winforms, ASP.NET,
-                  ASP.NET MVC, Node.Js, ReactJS, Vite, Tailwind CSS, Bootstrap,
-                  MySQL, SQL Server
+                  <span>Programming &amp; Frameworks</span><br />
+                  C, C++, C#, Go (Golang), TypeScript, HTML, CSS, JavaScript,
+                  Java, Winforms, ASP.NET, ASP.NET MVC, Node.Js, ReactJS, Vite,
+                  Tailwind CSS, Bootstrap, MySQL, SQL Server
                 </li>
                 <li>
-                  <span>Testing & Quality Assurance</span><br />
+                  <span>Testing &amp; Quality Assurance</span><br />
                   Manual Testing, Functional Testing, Regression, User
                   Acceptance Testing (UAT), Test Plan, Test Case, Test Scenario,
                   Defect Reporting, Playwright (Web Automation), JMeter
@@ -90,7 +127,7 @@
                   Testing Life Cycle (STLC), SDLC.
                 </li>
                 <li>
-                  <span>Databases & Tools</span><br />
+                  <span>Databases &amp; Tools</span><br />
                   PostgreSQL, MySQL, SQL Server, SSMS, SQLyog, DBeaver, Navicat, XAMPP.
                 </li>
                 <li>
@@ -107,48 +144,56 @@
                 </li>
               </ul>
             </div>
+
             <div class="tab-contents" id="work-exp">
               <ul>
                 <li>
-                  PT Arkamaya (January 2025 - December 2025) -
-                  <br />
-                  <span>QA Engineer & Technical Writer</span>
+                  <span>Fullstack Developer (also supports QA)</span><br />
+                  WIT.Indonesia (February 2026 - Present)<br />
+                  ASP.NET, Golang, TypeScript
                 </li>
                 <li>
+                  <span>QA Engineer &amp; Technical Writer</span><br />
+                  PT Arkamaya (January 2025 - December 2025)
+                </li>
+                <li>
+                  <span>Fullstack Developer</span><br />
                   PT Arkamaya (October 2024 - January 2025)
-                  <br />
-                  <span>Fullstack Developer</span>
                 </li>
                 <li>
-                  PUB Scholarship (September 2022 - September 2025) <br />
-                  <span>Fullstack Developer Trainee</span>
+                  <span>Fullstack Developer Trainee</span><br />
+                  PUB Scholarship (September 2022 - September 2025)
                 </li>
                 <li>
-                  Internship at BPS Ciamis (October 2021 - November 2021) <br />
-                  <span>Junior Web Developer</span>
+                  <span>Junior Web Developer</span><br />
+                  Internship at BPS Ciamis (October 2021 - November 2021)
                 </li>
               </ul>
             </div>
+
             <div class="tab-contents" id="experience">
               <ul>
                 <li>
-                  Informatics Management Student Association (October 2022 -
-                  October 2025) <br />
-                  <span>Member</span>
+                  <span>Member</span><br />
+                  Informatics Management Student Association (October 2022 - October 2025)
                 </li>
                 <li>
+                  <span>Coordinator</span><br />
                   English Training Division (September 2023 - August 2024)
-                  <br />
-                  <span>Coordinator</span>
                 </li>
                 <li>
-                  Mosque Youth Association (October 2019 - February 2021) <br />
-                  <span>Member</span>
+                  <span>Member</span><br />
+                  Mosque Youth Association (October 2019 - February 2021)
                 </li>
               </ul>
             </div>
+
             <div class="tab-contents" id="education">
               <ul>
+                <li>
+                  <span>Universitas Terbuka (UT) Bandung (starts March 2027)</span><br />
+                  S1 Information Systems
+                </li>
                 <li>
                   <span>Pasim National University (2022 - 2025)</span><br />
                   D3 Informatics Management - GPA: 3.84
@@ -162,354 +207,229 @@
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-------------portofolio--------->
-
-    <div id="projects">
+    <!---------- projects ---------->
+    <section id="projects">
       <div class="container">
-        <h1 class="sub-title">My Projects</h1>
+        <div class="section-head reveal">
+          <span class="eyebrow">Portfolio</span>
+          <h2 class="sub-title">My Projects</h2>
+          <p>A selection of web, desktop and full-stack applications I have built.</p>
+        </div>
+
+        <div class="filters reveal">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="fullstack">Full-stack</button>
+          <button class="filter-btn" data-filter="web">Web</button>
+          <button class="filter-btn" data-filter="desktop">Desktop</button>
+        </div>
+
         <div class="work-list">
           <!-- Project 1 -->
-          <div class="work">
-            <div class="img-wrapper">
-              <img src="Images/weather.png" alt="Weather Forecast" />
-            </div>
+          <article class="work reveal" data-cat="web">
+            <div class="img-wrapper"><img src="Images/weather.png" alt="Weather Forecast" loading="lazy" /></div>
             <div class="layer">
               <h3>Weather Forecast</h3>
               <div class="button-group">
-                <button>HTML</button>
-                <button>CSS</button>
-                <button>JavaScript</button>
-                <button>Visual Studio Code</button>
-                <button>API</button>
+                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Visual Studio Code</span><span class="tag">API</span>
               </div>
               <p>
-                This project is a weather forecasting application that provides
-                real-time weather information using a public API. The project
-                retrieves and displays current weather data, including
-                temperature, humidity, and weather conditions, for any location
-                around the world.
+                A weather forecasting application that provides real-time weather information using a public API, including temperature, humidity, and weather conditions for any location around the world.
               </p>
-              <a href="https://github.com/yantinurhayati21/WeatherWise.git" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
+              <a class="repo-link" href="https://github.com/yantinurhayati21/WeatherWise.git" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
+          </article>
+
           <!-- Project 2 -->
-          <div class="work">
-            <div class="img-wrapper">
-              <img src="Images/futsal.png" alt="E-Booking Futsal" />
-            </div>
+          <article class="work reveal" data-cat="web">
+            <div class="img-wrapper"><img src="Images/futsal.png" alt="E-Booking Futsal" loading="lazy" /></div>
             <div class="layer">
               <h3>E-Booking Futsal</h3>
               <div class="button-group">
-                <button>C#</button>
-                <button>CSS</button>
-                <button>JavaScript</button>
-                <button>Bootstrap</button>
-                <button>.NET 8</button>
-                <button>ASP.NET Core Web App MVC</button>
-                <button>Visual Studio 2022</button>
-                <button>MySQL</button>
-                <button>SQLyog</button>
-                <button>XAMPP</button>
+                <span class="tag">C#</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">.NET 8</span><span class="tag">ASP.NET Core MVC</span><span class="tag">Visual Studio 2022</span><span class="tag">MySQL</span><span class="tag">SQLyog</span><span class="tag">XAMPP</span>
               </div>
               <p>
-                E-Booking Futsal is an online booking system for futsal courts,
-                designed to simplify the reservation process. Users can browse
-                available court times, make and manage bookings, and view their
-                booking history through a web-based interface.
+                An online booking system for futsal courts. Users can browse available court times, make and manage bookings, and view their booking history through a web-based interface.
               </p>
-              <a href="https://github.com/yantinurhayati21/E-BookingFutsal.git" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
+              <a class="repo-link" href="https://github.com/yantinurhayati21/E-BookingFutsal.git" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
+          </article>
+
           <!-- Project 3 -->
-          <div class="work">
-            <div class="img-wrapper">
-              <img src="Images/kost.png" alt="Boarding House" />
-            </div>
+          <article class="work reveal" data-cat="web">
+            <div class="img-wrapper"><img src="Images/kost.png" alt="Boarding House" loading="lazy" /></div>
             <div class="layer">
               <h3>Boarding House</h3>
               <div class="button-group">
-                <button>C#</button>
-                <button>CSS</button>
-                <button>JavaScript</button>
-                <button>.NET 8</button>
-                <button>ASP.NET Core Web App MVC</button>
-                <button>Visual Studio 2022</button>
-                <button>SQL Server</button>
-                <button>SQL Server Management Studio</button>
+                <span class="tag">C#</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">.NET 8</span><span class="tag">ASP.NET Core MVC</span><span class="tag">Visual Studio 2022</span><span class="tag">SQL Server</span><span class="tag">SSMS</span>
               </div>
               <p>
-                Boarding House is a management system designed to handle the
-                operations of boarding houses. It enables users to track rental
-                payments, manage tenant details, and oversee property management
-                tasks.
+                A management system for boarding house operations. It enables users to track rental payments, manage tenant details, and oversee property management tasks.
               </p>
-              <a href="https://github.com/yantinurhayati21/BoardingHouse.git" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
+              <a class="repo-link" href="https://github.com/yantinurhayati21/BoardingHouse.git" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
+          </article>
+
           <!-- Project 4 -->
-          <div class="work">
-            <div class="img-wrapper">
-              <img src="Images/product.png" alt="Product Catalog" />
-            </div>
+          <article class="work reveal" data-cat="web">
+            <div class="img-wrapper"><img src="Images/product.png" alt="Product Catalog" loading="lazy" /></div>
             <div class="layer">
               <h3>Product Catalog</h3>
               <div class="button-group">
-                <button>C#</button>
-                <button>CSS</button>
-                <button>JavaScript</button>
-                <button>.NET 8</button>
-                <button>ASP.NET Core Web App MVC</button>
-                <button>Visual Studio 2022</button>
-                <button>MySQL</button>
-                <button>SQLyog</button>
-                <button>XAMPP</button>
+                <span class="tag">C#</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">.NET 8</span><span class="tag">ASP.NET Core MVC</span><span class="tag">Visual Studio 2022</span><span class="tag">MySQL</span><span class="tag">SQLyog</span><span class="tag">XAMPP</span>
               </div>
               <p>
-                Product Catalog is an application that allows users to view and
-                manage product lists with CRUD features. In addition, users can
-                place product orders.
+                An application that allows users to view and manage product lists with CRUD features. In addition, users can place product orders.
               </p>
-              <a href="https://github.com/yantinurhayati21/OnlineShop.git" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
+              <a class="repo-link" href="https://github.com/yantinurhayati21/OnlineShop.git" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
+          </article>
+
           <!-- Project 5 -->
-          <div class="work">
-            <div class="img-wrapper">
-              <img src="Images/fullstack-film.png" alt="Movie App" />
-            </div>
+          <article class="work reveal" data-cat="fullstack">
+            <div class="img-wrapper"><img src="Images/fullstack-film.png" alt="Movie App" loading="lazy" /></div>
             <div class="layer">
               <h3>Movie App</h3>
               <div class="button-group">
-                <button>C#</button>
-                <button>ReactJs</button>
-                <button>Tailwind CSS</button>
-                <button>JavaScript</button>
-                <button>.NET 8</button>
-                <button>.NET REST API</button>
-                <button>Visual Studio Code</button>
-                <button>SQLServer</button>
-                <button>SSMS</button>
+                <span class="tag">C#</span><span class="tag">ReactJs</span><span class="tag">Tailwind CSS</span><span class="tag">JavaScript</span><span class="tag">.NET 8</span><span class="tag">.NET REST API</span><span class="tag">Visual Studio Code</span><span class="tag">SQL Server</span><span class="tag">SSMS</span>
               </div>
               <p>
-                Movie App is a film management application that facilitates CRUD
-                operations for movies and their reviews. Users can add new
-                movies and reviews, view detailed information, update existing
-                entries, and remove items from the database.
+                A film management application with CRUD operations for movies and their reviews. Users can add new movies and reviews, view details, update existing entries, and remove items from the database.
               </p>
-              <a href="https://github.com/yantinurhayati21/Fullstack-Dasar.git" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
+              <a class="repo-link" href="https://github.com/yantinurhayati21/Fullstack-Dasar.git" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
+          </article>
+
           <!-- Project 6 -->
-          <div class="work">
-            <div class="img-wrapper">
-              <img src="Images/university.png" alt="Management University" />
-            </div>
+          <article class="work reveal" data-cat="desktop">
+            <div class="img-wrapper"><img src="Images/university.png" alt="Management University" loading="lazy" /></div>
             <div class="layer">
               <h3>Management University</h3>
               <div class="button-group">
-                <button>C#</button>
-                <button>.NET 8</button>
-                <button>Windows Form App (.NET Framework)</button>
-                <button>Visual Studio 2022</button>
-                <button>MySQL</button>
-                <button>SQLyog</button>
-                <button>XAMPP</button>
+                <span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">Windows Forms</span><span class="tag">Visual Studio 2022</span><span class="tag">MySQL</span><span class="tag">SQLyog</span><span class="tag">XAMPP</span>
               </div>
               <p>
-                This project is a university management system developed using
-                C# and .NET 8, designed to handle various aspects of university
-                administration, including student records, course registration,
-                grading, lecturer payroll, and campus revenue.
+                A university management system built with C# and .NET 8, handling student records, course registration, grading, lecturer payroll, and campus revenue.
               </p>
-              <a
-                href="https://github.com/yantinurhayati21/ManagementUniversityApplication.git"
-                target="_blank"
-                rel="noopener noreferrer"></a>
-                <i class="fas fa-external-link-alt"></i>
-              </a>
+              <a class="repo-link" href="https://github.com/yantinurhayati21/ManagementUniversityApplication.git" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
+          </article>
+
           <!-- Project 7 -->
-          <div class="work">
-            <div class="img-wrapper">
-              <img src="Images/calculator-app.png" alt="Calculator App" />
-            </div>
+          <article class="work reveal" data-cat="desktop">
+            <div class="img-wrapper"><img src="Images/calculator-app.png" alt="Calculator App" loading="lazy" /></div>
             <div class="layer">
               <h3>Calculator App</h3>
               <div class="button-group">
-                <button>C#</button>
-                <button>.NET 8</button>
-                <button>Windows Form App (.NET Framework)</button>
-                <button>Visual Studio 2022</button>
+                <span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">Windows Forms</span><span class="tag">Visual Studio 2022</span>
               </div>
               <p>
-                This project is a calculator application developed using C# and
-                .NET 8. It includes basic arithmetic operations and a
-                user-friendly interface.
+                A calculator application developed with C# and .NET 8. It includes basic arithmetic operations and a user-friendly interface.
               </p>
-              <a href="https://github.com/yantinurhayati21/CalculatorApp.git" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
+              <a class="repo-link" href="https://github.com/yantinurhayati21/CalculatorApp.git" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
+          </article>
+
           <!-- Project 8 -->
-          <div class="work">
-            <div class="img-wrapper">
-              <img src="Images/fruit.png" alt="Fruity Store" />
-            </div>
+          <article class="work reveal" data-cat="web">
+            <div class="img-wrapper"><img src="Images/fruit.png" alt="Fruity Store" loading="lazy" /></div>
             <div class="layer">
               <h3>Fruity Store</h3>
               <div class="button-group">
-                <button>ReactJs</button>
-                <button>JavaScript</button>
-                <button>Tailwind CSS</button>
-                <button>Vite</button>
-                <button>Visual Studio Code</button>
+                <span class="tag">ReactJs</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span><span class="tag">Vite</span><span class="tag">Visual Studio Code</span>
               </div>
               <p>
-                Fruity Store is an online application for managing product
-                catalogs with CRUD features. Users can also add items to the
-                shopping cart.
+                An online application for managing product catalogs with CRUD features. Users can also add items to the shopping cart.
               </p>
-              <a href="https://github.com/yantinurhayati21/Fruity-Store.git" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
+              <a class="repo-link" href="https://github.com/yantinurhayati21/Fruity-Store.git" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
+          </article>
+
           <!-- Project 9 -->
-          <div class="work">
-            <div class="img-wrapper">
-              <img src="Images/todolist.png" alt="To-Do List" />
-            </div>
+          <article class="work reveal" data-cat="web">
+            <div class="img-wrapper"><img src="Images/todolist.png" alt="To-Do List" loading="lazy" /></div>
             <div class="layer">
               <h3>To-Do List</h3>
               <div class="button-group">
-                <button>ReactJs</button>
-                <button>JavaScript</button>
-                <button>CSS</button>
-                <button>Visual Studio Code</button>
+                <span class="tag">ReactJs</span><span class="tag">JavaScript</span><span class="tag">CSS</span><span class="tag">Visual Studio Code</span>
               </div>
               <p>
-                This project is a to-do list application developed using ReactJs
-                and JavaScript. It allows users to add, edit, and delete tasks,
-                as well as categorize them into completed and pending lists.
+                A to-do list application built with ReactJs and JavaScript. It allows users to add, edit, and delete tasks, and organize them into completed and pending lists.
               </p>
-              <a href="https://github.com/yantinurhayati21/to-do-list.git" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
+              <a class="repo-link" href="https://github.com/yantinurhayati21/to-do-list.git" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
-          <!-- Project 10 -->
-          <div class="work">
-            <div class="img-wrapper">
-              <img src="Images/ans-bakery.png" alt="Anns-Bakery" />
-            </div>
-            <div class="layer">
-              <h3>Ann's-Bakery</h3>
-              <div class="button-group">
-                <button>ReactJs</button>
-                <button>NodeJs</button>
-                <button>DBeaver</button>
-                <button>Visual Studio Code</button>
-              </div>
-              <p>
-                A full-stack e-commerce platform for a bakery business, featuring 
-                a dynamic product catalog, shopping cart functionality, and 
-                a responsive user interface for seamless online ordering.
-              </p>
-              <a href="https://github.com/yantinurhayati21/anns-bakery.git" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
-            </div>
-          </div>
-          <!-- Project 11 -->
-          <div class="work">
-            <div class="img-wrapper">
-              <img src="Images/iyd.png" alt="Donations" />
-            </div>
-            <div class="layer">
-              <h3>Donations & Management Finance</h3>
-              <div class="button-group">
-                <button>ReactJs</button>
-                <button>NodeJs</button>
-                <button>ExpressJs</button>
-                <button>Visual Studio Code</button>
-              </div>
-              <p>
-                A full-stack platform for managing donations and organization finances. 
-                It features transparent transaction tracking, donation management, 
-                and real-time financial reporting.
-              </p>
-              <a href="https://github.com/yantinurhayati21/DonasiApplication.git" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          </article>
 
-    <!--------------------contact------------------>
-    <div id="contact">
-      <div class="container">
-        <div class="row">
-          <div class="contact-left">
-            <h1 class="sub-title">Contact Me</h1>
-            <p><i class="fas fa-envelope"></i> yantinurhayati051@gmail.com</p>
-            <p><i class="fas fa-phone"></i> 085321840790</p>
-            <div class="social-icons">
-              <a href="https://wa.me/6285321840790"
-                ><i class="fab fa-whatsapp"></i
-              ></a>
-              <a href="https://github.com/yantinurhayati21"
-                ><i class="fab fa-github"></i
-              ></a>
-              <a href="https://www.facebook.com/yantinurhayati.nurhayati.96/"
-                ><i class="fab fa-facebook"></i
-              ></a>
-              <a href="https://www.instagram.com/yantinrh.21/"
-                ><i class="fab fa-instagram"></i
-              ></a>
-              <a href="https://www.linkedin.com/in/yanti-nurhayati-6736192a6/"
-                ><i class="fab fa-linkedin"></i
-              ></a>
+          <!-- Project 10 -->
+          <article class="work reveal" data-cat="fullstack">
+            <div class="img-wrapper"><img src="Images/ans-bakery.png" alt="Ann's Bakery" loading="lazy" /></div>
+            <div class="layer">
+              <h3>Ann's Bakery</h3>
+              <div class="button-group">
+                <span class="tag">ReactJs</span><span class="tag">NodeJs</span><span class="tag">DBeaver</span><span class="tag">Visual Studio Code</span>
+              </div>
+              <p>
+                A full-stack e-commerce platform for a bakery business, featuring a dynamic product catalog, shopping cart functionality, and a responsive interface for seamless online ordering.
+              </p>
+              <a class="repo-link" href="https://github.com/yantinurhayati21/anns-bakery.git" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
-          <div class="contact-right">
-            <form>
-              <input type="text" name="Name" placeholder="Your Name" required />
-              <input
-                type="email"
-                name="email"
-                placeholder="Your Email"
-                required
-              />
-              <textarea
-                name="Message"
-                rows="6"
-                placeholder="Your Message"
-              ></textarea>
-              <button type="submit" class="btn btn2">Submit</button>
-            </form>
-          </div>
+          </article>
+
+          <!-- Project 11 -->
+          <article class="work reveal" data-cat="fullstack">
+            <div class="img-wrapper"><img src="Images/iyd.png" alt="Donations & Management Finance" loading="lazy" /></div>
+            <div class="layer">
+              <h3>Donations &amp; Management Finance</h3>
+              <div class="button-group">
+                <span class="tag">ReactJs</span><span class="tag">NodeJs</span><span class="tag">ExpressJs</span><span class="tag">Visual Studio Code</span>
+              </div>
+              <p>
+                A full-stack platform for managing donations and organization finances, with transparent transaction tracking, donation management, and real-time financial reporting.
+              </p>
+              <a class="repo-link" href="https://github.com/yantinurhayati21/DonasiApplication.git" target="_blank" rel="noopener noreferrer">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="copyright">
-        <p>Copyright @Yanti. Made with <i class="fas fa-heart"></i> heart</p>
+    </section>
+
+    <!---------- contact ---------->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Get in touch</span>
+          <h2 class="sub-title">Let's work together</h2>
+          <p>Have a project, a question, or an opportunity? Send me a message.</p>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="contact-left">
+            <div class="contact-item"><i class="fas fa-envelope"></i> yantinurhayati051@gmail.com</div>
+            <div class="contact-item"><i class="fas fa-phone"></i> 085321840790</div>
+            <div class="social-icons">
+              <a href="https://wa.me/6285321840790" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+              <a href="https://github.com/yantinurhayati21" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://www.facebook.com/yantinurhayati.nurhayati.96/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+              <a href="https://www.instagram.com/yantinrh.21/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.linkedin.com/in/yanti-nurhayati-6736192a6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <form id="contactForm">
+            <input type="text" name="name" placeholder="Your Name" required />
+            <input type="email" name="email" placeholder="Your Email" required />
+            <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+
+        <div class="copyright">
+          <p>&copy; <span id="year"></span> Yanti Nurhayati. Made with <i class="fas fa-heart"></i></p>
+        </div>
       </div>
-    </div>
+    </section>
+
     <script src="script.js"></script>
   </body>
 </html>
