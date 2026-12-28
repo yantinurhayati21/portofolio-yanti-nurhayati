@@ -25,6 +25,7 @@
       href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>document.documentElement.classList.add("js");</script>
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
@@ -35,7 +36,7 @@
     <!-- One check icon, reused by every "How I tested it" list -->
     <svg width="0" height="0" class="sprite" aria-hidden="true">
       <symbol id="check" viewBox="0 0 16 16">
-        <path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path pathLength="1" d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
       </symbol>
     </svg>
 
@@ -52,49 +53,74 @@
 
     <main id="main">
       <!-- ========== Hero ========== -->
-      <section class="hero container" id="top">
-        <div>
-          <h1>I build web apps, and I test them like a <span class="accent">QA</span>.</h1>
-          <p class="lead">
-            I'm Yanti Nurhayati, a fullstack developer at WIT.Indonesia working
-            with ASP.NET, Golang and TypeScript. Before this, I spent a year as
-            a QA engineer.
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#projects">View projects</a>
-            <!-- When the CV is ready, put it next to this file as CV-Yanti-Nurhayati.pdf and use:
-                 <a class="btn" href="CV-Yanti-Nurhayati.pdf" download>Download CV</a> -->
-            <a class="btn" href="#contact">Contact me</a>
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <h1>
+              <span class="line"><span>I build web apps,</span></span>
+              <span class="line"><span>and I test them</span></span>
+              <span class="line"><span>like a <span class="inspect">QA</span>.</span></span>
+            </h1>
+            <p class="lead">
+              I'm Yanti Nurhayati, a fullstack developer at WIT.Indonesia working
+              with ASP.NET, Golang and TypeScript. Before this, I spent a year as
+              a QA engineer.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#projects">View projects</a>
+              <!-- When the CV is ready, put it next to this file as CV-Yanti-Nurhayati.pdf and use:
+                   <a class="btn" href="CV-Yanti-Nurhayati.pdf" download>Download CV</a> -->
+              <a class="btn" href="#contact">Contact me</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img
+              class="portrait"
+              src="Images/profile.webp"
+              width="800"
+              height="1000"
+              fetchpriority="high"
+              alt="Portrait of Yanti Nurhayati"
+            />
+            <!-- Replays real cases from the projects below, with CSS only -->
+            <div class="run">
+              <p class="run-head">
+                <span>From my test suites</span>
+                <span class="run-status"><span class="run-now" aria-hidden="true">Running</span><span class="run-done">4 passed</span></span>
+              </p>
+              <div class="run-bar"><span></span></div>
+              <ul>
+                <li style="--i: 0"><svg aria-hidden="true"><use href="#check" /></svg><span><strong>Mini ERP</strong> one purchase, six users</span></li>
+                <li style="--i: 1"><svg aria-hidden="true"><use href="#check" /></svg><span><strong>StokKasir</strong> 30 checkouts, 10 in stock</span></li>
+                <li style="--i: 2"><svg aria-hidden="true"><use href="#check" /></svg><span><strong>SewaLapang</strong> 20 customers, one court</span></li>
+                <li style="--i: 3"><svg aria-hidden="true"><use href="#check" /></svg><span><strong>KlinikAntri</strong> 25 bookings at once</span></li>
+              </ul>
+            </div>
           </div>
         </div>
-        <img
-          class="portrait"
-          src="Images/profile.webp"
-          width="800"
-          height="1000"
-          fetchpriority="high"
-          alt="Portrait of Yanti Nurhayati"
-        />
       </section>
 
       <!-- ========== Projects ========== -->
       <section class="container section" id="projects">
-        <h2>Selected projects</h2>
+        <h2 class="reveal">Selected projects</h2>
         <p class="section-intro">
           Personal projects, built with AI assistance. Every demo has one-click
           accounts and sample data that resets daily. The first visit can take
           up to a minute while the server wakes up.
         </p>
 
-        <article class="featured">
-          <img
-            src="Images/mini-erp.webp"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="Mini ERP finance dashboard with payables, invoices that need action and spending per month"
-          />
-          <div>
+        <article class="featured reveal">
+          <div class="plate plate-mini-erp">
+            <img
+              src="Images/mini-erp.webp"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="Mini ERP finance dashboard with payables, invoices that need action and spending per month"
+            />
+          </div>
+          <div class="featured-text">
             <h3>Mini ERP: Procure-to-Pay</h3>
             <p>
               A purchasing and payables system for a small manufacturer, from
@@ -126,14 +152,16 @@
         </article>
 
         <div class="project-grid">
-          <article class="project">
-            <img
-              src="Images/klinikantri.webp"
-              width="1200"
-              height="750"
-              loading="lazy"
-              alt="KlinikAntri doctor's room with the current patient and the next patients in line"
-            />
+          <article class="project reveal">
+            <div class="plate plate-klinikantri">
+              <img
+                src="Images/klinikantri.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                alt="KlinikAntri doctor's room with the current patient and the next patients in line"
+              />
+            </div>
             <h3>KlinikAntri</h3>
             <p>
               An online queue for a small clinic. Patients take a number from
@@ -153,14 +181,16 @@
             </p>
           </article>
 
-          <article class="project">
-            <img
-              src="Images/sewalapang.webp"
-              width="1200"
-              height="750"
-              loading="lazy"
-              alt="SewaLapang schedule of every court and hour, with two hours selected"
-            />
+          <article class="project reveal">
+            <div class="plate plate-sewalapang">
+              <img
+                src="Images/sewalapang.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                alt="SewaLapang schedule of every court and hour, with two hours selected"
+              />
+            </div>
             <h3>SewaLapang</h3>
             <p>
               A booking app for a sports venue. Customers see every free hour on
@@ -180,14 +210,16 @@
             </p>
           </article>
 
-          <article class="project">
-            <img
-              src="Images/stokkasir.webp"
-              width="1200"
-              height="750"
-              loading="lazy"
-              alt="StokKasir cashier screen with products, stock and a cart being paid in cash"
-            />
+          <article class="project reveal">
+            <div class="plate plate-stokkasir">
+              <img
+                src="Images/stokkasir.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                alt="StokKasir cashier screen with products, stock and a cart being paid in cash"
+              />
+            </div>
             <h3>StokKasir</h3>
             <p>
               A cashier and inventory app for small shops. Every sale updates
@@ -207,14 +239,16 @@
             </p>
           </article>
 
-          <article class="project">
-            <img
-              src="Images/bugtrack.webp"
-              width="1200"
-              height="750"
-              loading="lazy"
-              alt="BugTrack bug report with steps to reproduce, expected and actual result, and its workflow"
-            />
+          <article class="project reveal">
+            <div class="plate plate-bugtrack">
+              <img
+                src="Images/bugtrack.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                alt="BugTrack bug report with steps to reproduce, expected and actual result, and its workflow"
+              />
+            </div>
             <h3>BugTrack</h3>
             <p>
               A defect tracker for QA and development teams, with clear bug
@@ -236,7 +270,7 @@
         </div>
 
         <h3 class="more-title">More projects</h3>
-        <ul class="more">
+        <ul class="more reveal">
           <li>
             <span class="more-name">Donations &amp; Management Finance</span>
             <span class="more-stack">React, Node.js, Express</span>
@@ -309,7 +343,7 @@
         </div>
 
         <!-- Without JavaScript all four panels are shown one after another -->
-        <div class="tabs">
+        <div class="tabs reveal">
           <div class="tab-list" role="tablist" aria-label="Background">
             <button type="button" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="true">Work</button>
             <button type="button" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="false" tabindex="-1">Skills</button>
@@ -318,7 +352,7 @@
           </div>
 
           <div role="tabpanel" id="panel-work" aria-labelledby="tab-work" tabindex="0">
-            <ul class="entries">
+            <ul class="entries timeline">
               <li><strong>Fullstack Developer (also supports QA)</strong><span>WIT.Indonesia</span><span>February 2026 - Present</span></li>
               <li><strong>QA Engineer &amp; Technical Writer</strong><span>PT Arkamaya</span><span>January 2025 - December 2025</span></li>
               <li><strong>Fullstack Developer</strong><span>PT Arkamaya</span><span>October 2024 - January 2025</span></li>
@@ -356,7 +390,7 @@
     </main>
 
     <!-- ========== Contact ========== -->
-    <footer class="container contact" id="contact">
+    <footer class="container contact reveal" id="contact">
       <h2>Have a project or a role in mind?</h2>
       <p class="links">
         <a href="mailto:yantinurhayati051@gmail.com">Email me</a>
