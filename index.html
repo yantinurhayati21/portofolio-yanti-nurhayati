@@ -6,9 +6,11 @@
     <title>Yanti Nurhayati | Fullstack Developer</title>
     <meta
       name="description"
-      content="Portfolio of Yanti Nurhayati, a fullstack developer at WIT.Indonesia (ASP.NET, Golang, TypeScript) with QA experience."
+      content="Portfolio of Yanti Nurhayati, a fullstack developer (ASP.NET, Golang, TypeScript) with QA experience."
     />
-    <meta name="theme-color" content="#0b1220" />
+    <meta name="theme-color" content="#eef4fb" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Yanti Nurhayati | Fullstack Developer" />
@@ -25,9 +27,16 @@
       href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script>document.documentElement.classList.add("js");</script>
+    <script>
+      // Before the first paint, so the page never flashes in the wrong theme
+      document.documentElement.classList.add("js");
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
+    <script src="garden.js" defer></script>
   </head>
 
   <body>
@@ -42,12 +51,19 @@
 
     <header class="site-header">
       <div class="container">
-        <a class="site-name" href="#top">Yanti Nurhayati</a>
-        <nav aria-label="Main">
-          <a href="#projects">Projects</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
+        <a class="site-name" href="#top">Yanti <span>Nurhayati</span></a>
+        <div class="header-end">
+          <nav aria-label="Main">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <button class="lang-toggle" type="button"><span class="en">EN</span><span class="id">ID</span></button>
+          <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg>
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -56,16 +72,13 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div class="hero-text">
+            <p class="hello">Hi, I'm Yanti!</p>
             <h1>
               <span class="line"><span>I build web apps,</span></span>
               <span class="line"><span>and I test them</span></span>
               <span class="line"><span>like a <span class="inspect">QA</span>.</span></span>
             </h1>
-            <p class="lead">
-              I'm Yanti Nurhayati, a fullstack developer at WIT.Indonesia working
-              with ASP.NET, Golang and TypeScript. Before this, I spent a year as
-              a QA engineer.
-            </p>
+            <p class="lead"><span class="lead-text">Fullstack developer with a QA background.</span></p>
             <div class="actions">
               <a class="btn btn-primary" href="#projects">View projects</a>
               <!-- When the CV is ready, put it next to this file as CV-Yanti-Nurhayati.pdf and use:
@@ -78,10 +91,10 @@
             <img
               class="portrait"
               src="Images/profile.webp"
-              width="800"
-              height="1000"
+              width="520"
+              height="650"
               fetchpriority="high"
-              alt="Portrait of Yanti Nurhayati"
+              alt="Yanti Nurhayati in a graduation gown, holding the cap"
             />
             <!-- Replays real cases from the projects below, with CSS only -->
             <div class="run">
@@ -97,6 +110,78 @@
                 <li style="--i: 3"><svg aria-hidden="true"><use href="#check" /></svg><span><strong>KlinikAntri</strong> 25 bookings at once</span></li>
               </ul>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== About ========== -->
+      <section class="container section about" id="about">
+        <div>
+          <h2>About me</h2>
+          <div class="about-text">
+            <p>
+              I'm a <strong>fullstack developer</strong> who builds web
+              applications with <strong>ASP.NET, Golang and TypeScript</strong>,
+              from the database to the screens people use.
+            </p>
+            <p>
+              I started in development, then spent a year as a
+              <strong>QA engineer</strong> and technical writer. In QA I created
+              test plans, wrote and ran test cases, and did manual and
+              regression testing. I bring both sides to my work: I write the
+              feature, then I think about how it could break.
+            </p>
+            <p>
+              I hold a D3 degree in Informatics Management and start my
+              bachelor's in Information Systems in March 2027. I'm comfortable
+              working on my own and in a team.
+            </p>
+          </div>
+        </div>
+
+        <!-- Without JavaScript all four panels are shown one after another -->
+        <div class="tabs reveal">
+          <div class="tab-list" role="tablist" aria-label="Background">
+            <button type="button" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="true">Work</button>
+            <button type="button" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="false" tabindex="-1">Skills</button>
+            <button type="button" role="tab" id="tab-education" aria-controls="panel-education" aria-selected="false" tabindex="-1">Education</button>
+            <button type="button" role="tab" id="tab-org" aria-controls="panel-org" aria-selected="false" tabindex="-1">Organizations</button>
+          </div>
+
+          <div role="tabpanel" id="panel-work" aria-labelledby="tab-work" tabindex="0">
+            <ul class="entries timeline">
+              <li><strong>Fullstack Developer (also supports QA)</strong><span>WIT.Indonesia</span><span>February 2026 - Present</span></li>
+              <li><strong>QA Engineer &amp; Technical Writer</strong><span>PT Arkamaya</span><span>January 2025 - December 2025</span></li>
+              <li><strong>Fullstack Developer</strong><span>PT Arkamaya</span><span>October 2024 - January 2025</span></li>
+              <li><strong>Fullstack Developer Trainee</strong><span>PUB Scholarship</span><span>September 2022 - September 2025</span></li>
+              <li><strong>Junior Web Developer (internship)</strong><span>BPS Ciamis</span><span>October 2021 - November 2021</span></li>
+            </ul>
+          </div>
+
+          <div role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" tabindex="0">
+            <ul class="entries">
+              <li><strong>Backend</strong><span>C#, ASP.NET Core, Go, PHP, Laravel, Node.js</span></li>
+              <li><strong>Frontend</strong><span>TypeScript, JavaScript, React, Tailwind CSS</span></li>
+              <li><strong>Database</strong><span>PostgreSQL, MySQL, SQL Server</span></li>
+              <li><strong>Testing</strong><span>Test plans, regression, UAT, Postman, Playwright, JMeter</span></li>
+              <li><strong>Tools</strong><span>Docker, Git, GitHub</span></li>
+            </ul>
+          </div>
+
+          <div role="tabpanel" id="panel-education" aria-labelledby="tab-education" tabindex="0">
+            <ul class="entries">
+              <li><strong>S1 Information Systems</strong><span>Universitas Terbuka (UT) Bandung</span><span>Starts March 2027</span></li>
+              <li><strong>D3 Informatics Management, GPA 3.84</strong><span>Universitas Nasional Pasim</span><span>2022 - 2025</span></li>
+              <li><strong>Software Engineering</strong><span>SMK Negeri 1 Kawali</span><span>2018 - 2021</span></li>
+            </ul>
+          </div>
+
+          <div role="tabpanel" id="panel-org" aria-labelledby="tab-org" tabindex="0">
+            <ul class="entries">
+              <li><strong>Member</strong><span>Informatics Management Student Association</span><span>October 2022 - October 2025</span></li>
+              <li><strong>Coordinator</strong><span>English Training Division</span><span>September 2023 - August 2024</span></li>
+              <li><strong>Member</strong><span>Mosque Youth Association</span><span>October 2019 - February 2021</span></li>
+            </ul>
           </div>
         </div>
       </section>
@@ -123,18 +208,14 @@
           <div class="featured-text">
             <h3>Mini ERP: Procure-to-Pay</h3>
             <p>
-              A purchasing and payables system for a small manufacturer, from
-              purchase request and approval to payment and the journal.
+              Purchasing for a small manufacturer, from request and approval to payment and the journal.
             </p>
+            <p class="stack">ASP.NET Core, PostgreSQL, React, TypeScript</p>
             <dl>
-              <dt>Role</dt>
-              <dd>Personal project, built with AI assistance</dd>
               <dt>Challenge</dt>
               <dd>Several people can act on the same document at once</dd>
               <dt>Solution</dt>
               <dd>Lock the rows first, in a fixed order, so each action happens once</dd>
-              <dt>Stack</dt>
-              <dd>ASP.NET Core, PostgreSQL, React, TypeScript</dd>
             </dl>
             <div class="tested">
               <h4>How I tested it</h4>
@@ -164,8 +245,7 @@
             </div>
             <h3>KlinikAntri</h3>
             <p>
-              An online queue for a small clinic. Patients take a number from
-              home and watch their place in line move in real time.
+              An online clinic queue. Patients watch their place in line move in real time.
             </p>
             <p class="stack">ASP.NET Core, SignalR, PostgreSQL, React, TypeScript</p>
             <div class="tested">
@@ -193,8 +273,7 @@
             </div>
             <h3>SewaLapang</h3>
             <p>
-              A booking app for a sports venue. Customers see every free hour on
-              one screen, and the admin confirms payments and follows revenue.
+              Book a sports court by the hour, with payments and revenue for the admin.
             </p>
             <p class="stack">Go, PostgreSQL, React, TypeScript</p>
             <div class="tested">
@@ -222,8 +301,7 @@
             </div>
             <h3>StokKasir</h3>
             <p>
-              A cashier and inventory app for small shops. Every sale updates
-              the stock, and the owner sees daily revenue and gross profit.
+              A cashier and stock app for small shops, with daily revenue for the owner.
             </p>
             <p class="stack">Go, PostgreSQL, React, TypeScript</p>
             <div class="tested">
@@ -251,8 +329,7 @@
             </div>
             <h3>BugTrack</h3>
             <p>
-              A defect tracker for QA and development teams, with clear bug
-              reports, a strict workflow and a full history of every change.
+              A bug tracker for QA and developers, with a strict workflow and full history.
             </p>
             <p class="stack">Go, PostgreSQL, React, TypeScript</p>
             <div class="tested">
@@ -269,8 +346,12 @@
           </article>
         </div>
 
-        <h3 class="more-title">More projects</h3>
-        <ul class="more reveal">
+        <details class="more-projects">
+          <summary>
+            More projects (11)
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </summary>
+        <ul class="more">
           <li>
             <span class="more-name">Donations &amp; Management Finance</span>
             <span class="more-stack">React, Node.js, Express</span>
@@ -327,70 +408,13 @@
             <a href="https://github.com/yantinurhayati21/CalculatorApp" target="_blank" rel="noopener">View code<span class="sr-only"> of Calculator App (new tab)</span></a>
           </li>
         </ul>
-      </section>
-
-      <!-- ========== About ========== -->
-      <section class="container section about" id="about">
-        <div>
-          <h2>About me</h2>
-          <p class="about-text">
-            I'm a fullstack developer at WIT.Indonesia, building applications
-            with ASP.NET, Golang and TypeScript. I started in development, spent
-            a year as a QA engineer and technical writer at PT Arkamaya, and now
-            bring both sides to my work: I write the feature, then I think about
-            how it could break.
-          </p>
-        </div>
-
-        <!-- Without JavaScript all four panels are shown one after another -->
-        <div class="tabs reveal">
-          <div class="tab-list" role="tablist" aria-label="Background">
-            <button type="button" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="true">Work</button>
-            <button type="button" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="false" tabindex="-1">Skills</button>
-            <button type="button" role="tab" id="tab-education" aria-controls="panel-education" aria-selected="false" tabindex="-1">Education</button>
-            <button type="button" role="tab" id="tab-org" aria-controls="panel-org" aria-selected="false" tabindex="-1">Organizations</button>
-          </div>
-
-          <div role="tabpanel" id="panel-work" aria-labelledby="tab-work" tabindex="0">
-            <ul class="entries timeline">
-              <li><strong>Fullstack Developer (also supports QA)</strong><span>WIT.Indonesia</span><span>February 2026 - Present</span></li>
-              <li><strong>QA Engineer &amp; Technical Writer</strong><span>PT Arkamaya</span><span>January 2025 - December 2025</span></li>
-              <li><strong>Fullstack Developer</strong><span>PT Arkamaya</span><span>October 2024 - January 2025</span></li>
-              <li><strong>Fullstack Developer Trainee</strong><span>PUB Scholarship</span><span>September 2022 - September 2025</span></li>
-              <li><strong>Junior Web Developer (internship)</strong><span>BPS Ciamis</span><span>October 2021 - November 2021</span></li>
-            </ul>
-          </div>
-
-          <div role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" tabindex="0">
-            <ul class="entries">
-              <li><strong>Backend</strong><span>C#, ASP.NET Core, Go, Node.js</span></li>
-              <li><strong>Frontend</strong><span>TypeScript, JavaScript, React, Tailwind CSS</span></li>
-              <li><strong>Database</strong><span>PostgreSQL, MySQL, SQL Server</span></li>
-              <li><strong>Testing</strong><span>Test plans, regression, UAT, Postman, Playwright, JMeter</span></li>
-            </ul>
-          </div>
-
-          <div role="tabpanel" id="panel-education" aria-labelledby="tab-education" tabindex="0">
-            <ul class="entries">
-              <li><strong>S1 Information Systems</strong><span>Universitas Terbuka (UT) Bandung</span><span>Starts March 2027</span></li>
-              <li><strong>D3 Informatics Management, GPA 3.84</strong><span>Universitas Nasional Pasim</span><span>2022 - 2025</span></li>
-              <li><strong>Software Engineering</strong><span>SMK Negeri 1 Kawali</span><span>2018 - 2021</span></li>
-            </ul>
-          </div>
-
-          <div role="tabpanel" id="panel-org" aria-labelledby="tab-org" tabindex="0">
-            <ul class="entries">
-              <li><strong>Member</strong><span>Informatics Management Student Association</span><span>October 2022 - October 2025</span></li>
-              <li><strong>Coordinator</strong><span>English Training Division</span><span>September 2023 - August 2024</span></li>
-              <li><strong>Member</strong><span>Mosque Youth Association</span><span>October 2019 - February 2021</span></li>
-            </ul>
-          </div>
-        </div>
+        </details>
       </section>
     </main>
 
     <!-- ========== Contact ========== -->
-    <footer class="container contact reveal" id="contact">
+    <footer>
+    <section class="container contact reveal" id="contact">
       <h2>Have a project or a role in mind?</h2>
       <p class="links">
         <a href="mailto:yantinurhayati051@gmail.com">Email me</a>
@@ -398,6 +422,22 @@
         <a href="https://www.linkedin.com/in/yanti-nurhayati-6736192a6/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (new tab)</span></a>
         <a href="https://github.com/yantinurhayati21" target="_blank" rel="noopener">GitHub<span class="sr-only"> (new tab)</span></a>
       </p>
+    </section>
+
+    <!-- ========== Garden: all art is drawn in garden.js ========== -->
+    <section class="garden" aria-labelledby="garden-title">
+      <div class="container garden-bar">
+        <div>
+          <h2 id="garden-title">My sunflower garden</h2>
+          <p>Tap the garden to water the sunflowers, and catch the bugs you find.</p>
+          <p class="score" role="status">Watered 0 times, 0 bugs caught</p>
+        </div>
+        <button class="btn water" type="button">Water the garden</button>
+      </div>
+      <div class="garden-field"><canvas aria-hidden="true"></canvas></div>
+    </section>
     </footer>
+    <!-- Here and not in the head, so a saved language shows as early as possible -->
+    <script src="lang.js"></script>
   </body>
 </html>

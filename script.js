@@ -1,3 +1,69 @@
+/* ---------- Light / dark theme ---------- */
+const root = document.documentElement;
+const toggle = document.querySelector(".theme-toggle");
+
+function showTheme() {
+  const dark = root.dataset.theme === "dark";
+  toggle.setAttribute("aria-pressed", String(dark));
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#0b1220" : "#eef4fb";
+}
+toggle.addEventListener("click", () => {
+  if (root.dataset.theme === "dark") delete root.dataset.theme;
+  else root.dataset.theme = "dark";
+  try {
+    localStorage.setItem("theme", root.dataset.theme || "light");
+  } catch {} // Private mode: the choice just lasts for this visit
+  showTheme();
+  dispatchEvent(new Event("themechange"));
+});
+showTheme();
+
+/* ---------- Typing effect under the headline ---------- */
+const TYPED = {
+  en: ["Fullstack developer", "ASP.NET developer", "Golang & TypeScript developer", "QA-minded engineer"],
+  id: ["Fullstack developer", "Developer ASP.NET", "Developer Golang & TypeScript", "Engineer berpola pikir QA"],
+};
+
+if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  // Screen readers keep the plain sentence; the moving words are only for the eye
+  document.querySelector(".lead-text").classList.add("sr-only");
+  const typed = document.createElement("span");
+  typed.className = "typed";
+  typed.setAttribute("aria-hidden", "true");
+  document.querySelector(".lead").append(typed);
+
+  let word = 0;
+  let length = 0;
+  let deleting = false;
+  let timer;
+
+  function type() {
+    const words = TYPED[root.lang] || TYPED.en;
+    const text = words[word];
+    length += deleting ? -1 : 1;
+    typed.textContent = text.slice(0, length);
+
+    let wait = deleting ? 35 : 75;
+    if (!deleting && length === text.length) {
+      deleting = true;
+      wait = 1900;
+    } else if (deleting && length === 0) {
+      deleting = false;
+      word = (word + 1) % words.length;
+      wait = 350;
+    }
+    timer = setTimeout(type, wait);
+  }
+
+  addEventListener("langchange", () => {
+    clearTimeout(timer);
+    word = length = 0;
+    deleting = false;
+    type();
+  });
+  timer = setTimeout(type, 1000); // Let the headline come in first
+}
+
 /* ---------- About tabs (click, or arrow keys / Home / End) ---------- */
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 
